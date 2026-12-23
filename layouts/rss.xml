@@ -9,7 +9,7 @@
         <itunes:title>{{ .Site.Title }}</itunes:title>
         <link>{{ .Permalink }}</link>
         {{/* Some podcast validators only accept a bare ISO 639-1 code, so the region suffix is dropped here. */}}
-        <language>{{ index (split .Site.LanguageCode "-") 0 }}</language>
+        <language>{{ index (split .Site.Language.Locale "-") 0 }}</language>
         <lastBuildDate>{{ now.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
         <copyright>Copyright {{ now.Year }} {{ .Site.Params.author }}</copyright>
         <itunes:subtitle>{{ .Site.Params.description }}</itunes:subtitle>
@@ -73,12 +73,12 @@
             {{ $notes := .Content | replaceRE `(?s:<h1 id="transcript">Transcript</h1>.*)` "" | replaceRE `<h[2-6][^>]*>(.*?)</h[2-6]>` "<p><strong>$1</strong></p>" }}
             {{/* Apps that understand content:encoded show the HTML notes from there and treat description as a
                  plain summary, so description carries text only and stays well inside Apple's length limit. */}}
-            <description>{{ .Params.Description }}
+            <description>{{ .Description }}
 
 {{ $notes | replaceRE `<a [^>]*href="([^"]*)"[^>]*>.*?</a>` "$1" | plainify | htmlUnescape }}</description>
-            <content:encoded>{{ "<![CDATA[" | safeHTML }}<p>{{ .Params.Description | safeHTML }}</p>
+            <content:encoded>{{ "<![CDATA[" | safeHTML }}<p>{{ .Description | safeHTML }}</p>
 {{ $notes | safeHTML }}{{ "]]>" | safeHTML }}</content:encoded>
-            <itunes:summary>{{ .Params.Description }}</itunes:summary>
+            <itunes:summary>{{ .Description }}</itunes:summary>
             <enclosure url="https://r.zencastr.com/r/dts.podtrac.com/redirect.mp3/ymk.nyc3.digitaloceanspaces.com/{{ .Params.podcast }}" length="{{ .Params.podcast_bytes}}" type="audio/mpeg" />
             <guid isPermaLink="false">{{ .Params.guid }}</guid>
             <link>{{ .Permalink }}</link>
